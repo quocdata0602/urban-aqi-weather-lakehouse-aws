@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# --- Chan lo thong tin bao mat (FCAJ Security) ---
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+aws-credentials*
+
+# --- Chan du lieu nang tai o may ca nhan ---
+*.parquet
+*.csv
+data_local/
