@@ -3,15 +3,17 @@ import time
 from pathlib import Path
 import requests
 
-STATIONS_FILE = Path("data_bronze/openaq/metadata/stations_vn.json")
-BASE_OUT_DIR = Path("data_bronze/open_meteo/historical_weather")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+STATIONS_FILE = PROJECT_ROOT / "data_bronze/openaq/metadata/stations_vn.json"
+BASE_OUT_DIR = PROJECT_ROOT / "data_bronze/open_meteo/historical_weather"
 
 # Chia theo từng năm để API phản hồi nhanh và tránh ReadTimeout
 DATE_RANGES = [
-    ("2025-01-01", "2025-12-31"),
-    ("2026-01-01", "2026-11-25"),
+    ("2024", "2023-12-31", "2024-12-31"),
+    ("2025", "2025-01-01", "2025-12-31"),
+    ("2026", "2026-01-01", "2026-11-25"),
 ]
-TEST_LIMIT = 5  # Đổi thành None khi muốn tải toàn bộ các trạm
+TEST_LIMIT = None  # Đổi thành None khi muốn tải toàn bộ các trạm
 MAX_RETRIES = 4
 
 HOURLY_VARS = [

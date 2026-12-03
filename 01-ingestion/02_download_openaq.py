@@ -4,13 +4,14 @@ import boto3
 from botocore import UNSIGNED
 from botocore.config import Config
 
-STATIONS_FILE = Path("data_bronze/openaq/metadata/stations_vn.json")
-BASE_OUT_DIR = Path("data_bronze/openaq/measurements")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+STATIONS_FILE = PROJECT_ROOT / "data_bronze/openaq/metadata/stations_vn.json"
+BASE_OUT_DIR = PROJECT_ROOT / "data_bronze/openaq/measurements"
 SOURCE_BUCKET = "openaq-data-archive"
 
-START_YEAR, START_MONTH = 2025, 1
+START_YEAR, START_MONTH = 2024, 1
 END_YEAR, END_MONTH = 2026, 11
-TEST_LIMIT = 5  # Đổi thành None khi muốn tải toàn bộ các trạm
+TEST_LIMIT = None  # Đổi thành None khi muốn tải toàn bộ các trạm
 
 
 def generate_year_months(sy, sm, ey, em):

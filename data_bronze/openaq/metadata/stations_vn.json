@@ -1,0 +1,342 @@
+[
+  {
+    "station_id": 7440,
+    "station_name": "US Diplomatic Post: Ho Chi Minh City",
+    "city": "Ho Chi Minh City",
+    "lat": 10.782773,
+    "lon": 106.700035,
+    "datetime_first": "2016-11-09T17:00:00Z",
+    "datetime_last": "2025-03-04T12:00:00Z",
+    "active_days": 3036
+  },
+  {
+    "station_id": 7441,
+    "station_name": "Hanoi",
+    "city": "N/A",
+    "lat": 21.021939,
+    "lon": 105.818806,
+    "datetime_first": "2016-11-09T18:00:00Z",
+    "datetime_last": "2025-04-09T15:00:00Z",
+    "active_days": 3072
+  },
+  {
+    "station_id": 2161290,
+    "station_name": "An Khánh",
+    "city": "Hanoi",
+    "lat": 21.0024,
+    "lon": 105.7181,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2025-06-10T03:00:00Z",
+    "active_days": 497
+  },
+  {
+    "station_id": 2161291,
+    "station_name": "Cầu Diễn",
+    "city": "Hanoi",
+    "lat": 21.0398,
+    "lon": 105.7652,
+    "datetime_first": "2024-01-22T01:00:00Z",
+    "datetime_last": "2024-12-11T14:00:00Z",
+    "active_days": 324
+  },
+  {
+    "station_id": 2161292,
+    "station_name": "Số 46, phố Lưu Quang Vũ",
+    "city": "Hanoi",
+    "lat": 21.0152,
+    "lon": 105.7999,
+    "datetime_first": "2024-01-29T16:00:00Z",
+    "datetime_last": "2026-12-03T02:00:00Z",
+    "active_days": 1038
+  },
+  {
+    "station_id": 2161293,
+    "station_name": "Chúc Sơn",
+    "city": "Hanoi",
+    "lat": 20.92,
+    "lon": 105.7123,
+    "datetime_first": "2024-01-09T21:00:00Z",
+    "datetime_last": "2025-02-05T08:00:00Z",
+    "active_days": 392
+  },
+  {
+    "station_id": 2161294,
+    "station_name": "Cung thiếu nhi",
+    "city": "Hanoi",
+    "lat": 21.0284,
+    "lon": 105.8556,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2025-02-05T03:00:00Z",
+    "active_days": 372
+  },
+  {
+    "station_id": 2161296,
+    "station_name": "Đào Duy Từ",
+    "city": "Hanoi",
+    "lat": 21.0354,
+    "lon": 105.8529,
+    "datetime_first": "2024-01-15T07:00:00Z",
+    "datetime_last": "2025-06-10T03:00:00Z",
+    "active_days": 511
+  },
+  {
+    "station_id": 2161297,
+    "station_name": "Đội Bình",
+    "city": "Hanoi",
+    "lat": 20.6486,
+    "lon": 105.8204,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-10-02T18:00:00Z",
+    "active_days": 247
+  },
+  {
+    "station_id": 2161298,
+    "station_name": "Đông Kinh Nghĩa Thục",
+    "city": "Hanoi",
+    "lat": 21.032,
+    "lon": 105.8515,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-04-15T09:00:00Z",
+    "active_days": 77
+  },
+  {
+    "station_id": 2161299,
+    "station_name": "Hàng Đậu",
+    "city": "Hanoi",
+    "lat": 21.0399,
+    "lon": 105.8473,
+    "datetime_first": "2024-01-29T07:00:00Z",
+    "datetime_last": "2024-11-26T18:00:00Z",
+    "active_days": 302
+  },
+  {
+    "station_id": 2161301,
+    "station_name": "Khương Trung",
+    "city": "Hanoi",
+    "lat": 20.9949,
+    "lon": 105.8167,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-12-11T15:00:00Z",
+    "active_days": 317
+  },
+  {
+    "station_id": 2161302,
+    "station_name": "Kim Bài",
+    "city": "Hanoi",
+    "lat": 20.858,
+    "lon": 105.7656,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-12-08T15:00:00Z",
+    "active_days": 314
+  },
+  {
+    "station_id": 2161303,
+    "station_name": "Kim Liên",
+    "city": "Hanoi",
+    "lat": 21.0074,
+    "lon": 105.8358,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-03-22T06:00:00Z",
+    "active_days": 53
+  },
+  {
+    "station_id": 2161305,
+    "station_name": "Liên Quan",
+    "city": "Hanoi",
+    "lat": 21.056,
+    "lon": 105.578,
+    "datetime_first": "2024-01-23T22:00:00Z",
+    "datetime_last": "2025-02-05T06:00:00Z",
+    "active_days": 378
+  },
+  {
+    "station_id": 2161306,
+    "station_name": "Minh Khai - Bắc Từ Liêm",
+    "city": "Hanoi",
+    "lat": 21.05,
+    "lon": 105.74,
+    "datetime_first": "2024-01-29T16:00:00Z",
+    "datetime_last": "2026-12-03T02:00:00Z",
+    "active_days": 1038
+  },
+  {
+    "station_id": 2161309,
+    "station_name": "Pháp Vân",
+    "city": "Hanoi",
+    "lat": 20.9481,
+    "lon": 105.8493,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2025-02-05T04:00:00Z",
+    "active_days": 372
+  },
+  {
+    "station_id": 2161310,
+    "station_name": "Quảng Phú Cầu",
+    "city": "Hanoi",
+    "lat": 20.7793,
+    "lon": 105.7851,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-12-07T13:00:00Z",
+    "active_days": 313
+  },
+  {
+    "station_id": 2161311,
+    "station_name": "Sài Sơn",
+    "city": "Hanoi",
+    "lat": 21.0167,
+    "lon": 105.6478,
+    "datetime_first": "2024-01-23T22:00:00Z",
+    "datetime_last": "2025-02-05T08:00:00Z",
+    "active_days": 378
+  },
+  {
+    "station_id": 2161312,
+    "station_name": "Sóc Sơn",
+    "city": "Hanoi",
+    "lat": 21.2575,
+    "lon": 105.8514,
+    "datetime_first": "2024-01-29T15:00:00Z",
+    "datetime_last": "2025-03-19T09:00:00Z",
+    "active_days": 414
+  },
+  {
+    "station_id": 2161313,
+    "station_name": "Tân Mai",
+    "city": "Hanoi",
+    "lat": 20.9883,
+    "lon": 105.8549,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-03-01T04:00:00Z",
+    "active_days": 31
+  },
+  {
+    "station_id": 2161314,
+    "station_name": "Tây Hồ Tây",
+    "city": "Hanoi",
+    "lat": 21.0563,
+    "lon": 105.7974,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-03-22T09:00:00Z",
+    "active_days": 53
+  },
+  {
+    "station_id": 2161317,
+    "station_name": "Thanh Xuân - Sóc Sơn",
+    "city": "Hanoi",
+    "lat": 21.2287,
+    "lon": 105.7583,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-09-09T17:00:00Z",
+    "active_days": 224
+  },
+  {
+    "station_id": 2161318,
+    "station_name": "Tứ Liên",
+    "city": "Hanoi",
+    "lat": 21.0639,
+    "lon": 105.8338,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-03-22T04:00:00Z",
+    "active_days": 52
+  },
+  {
+    "station_id": 2161319,
+    "station_name": "Vân Đình",
+    "city": "Hanoi",
+    "lat": 20.7339,
+    "lon": 105.7703,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2025-02-05T04:00:00Z",
+    "active_days": 372
+  },
+  {
+    "station_id": 2161320,
+    "station_name": "Vân Hà",
+    "city": "Hanoi",
+    "lat": 21.1476,
+    "lon": 105.9159,
+    "datetime_first": "2024-01-29T15:00:00Z",
+    "datetime_last": "2025-06-10T03:00:00Z",
+    "active_days": 497
+  },
+  {
+    "station_id": 2161321,
+    "station_name": "Văn Quán",
+    "city": "Hanoi",
+    "lat": 20.972,
+    "lon": 105.7856,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2024-04-05T00:00:00Z",
+    "active_days": 66
+  },
+  {
+    "station_id": 2161323,
+    "station_name": "Xuân Mai",
+    "city": "Hanoi",
+    "lat": 20.8994,
+    "lon": 105.5773,
+    "datetime_first": "2024-01-29T06:00:00Z",
+    "datetime_last": "2025-03-17T01:00:00Z",
+    "active_days": 412
+  },
+  {
+    "station_id": 3276359,
+    "station_name": "CMT8",
+    "city": null,
+    "lat": 10.78533,
+    "lon": 106.67029,
+    "datetime_first": "2024-11-19T11:00:00Z",
+    "datetime_last": "2026-12-03T09:00:00Z",
+    "active_days": 743
+  },
+  {
+    "station_id": 4946811,
+    "station_name": "556 Nguyễn Văn Cừ",
+    "city": "Hanoi",
+    "lat": 21.0491,
+    "lon": 105.8831,
+    "datetime_first": "2025-07-03T15:40:00Z",
+    "datetime_last": "2026-07-15T10:05:00Z",
+    "active_days": 376
+  },
+  {
+    "station_id": 4946812,
+    "station_name": "Công viên Nhân Chính - Khuất Duy Tiến",
+    "city": "Hanoi",
+    "lat": 21.0031,
+    "lon": 105.7947,
+    "datetime_first": "2025-07-03T15:40:00Z",
+    "datetime_last": "2026-12-03T09:20:00Z",
+    "active_days": 517
+  },
+  {
+    "station_id": 4946813,
+    "station_name": "Số 1 đường Giải Phóng - phường Bạch Mai - ĐHBK ",
+    "city": "Hanoi",
+    "lat": 21.0052,
+    "lon": 105.8418,
+    "datetime_first": "2025-07-03T15:40:00Z",
+    "datetime_last": "2026-11-19T00:15:00Z",
+    "active_days": 503
+  },
+  {
+    "station_id": 6068138,
+    "station_name": "Care Centre",
+    "city": null,
+    "lat": 10.774491,
+    "lon": 106.661026,
+    "datetime_first": "2025-10-09T01:00:00Z",
+    "datetime_last": "2025-12-08T02:00:00Z",
+    "active_days": 60
+  },
+  {
+    "station_id": 6123215,
+    "station_name": "Dragon",
+    "city": null,
+    "lat": 20.9933,
+    "lon": 105.9441,
+    "datetime_first": "2025-11-08T06:00:00Z",
+    "datetime_last": "2026-12-03T09:00:00Z",
+    "active_days": 390
+  }
+]
