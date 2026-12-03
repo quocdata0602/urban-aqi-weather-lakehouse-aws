@@ -1,3 +1,4 @@
+import argparse
 import json
 import time
 from pathlib import Path
@@ -48,12 +49,63 @@ def fetch_with_retry(session, url, params):
     raise RuntimeError("Hết số lần thử lại.")
 
 
-def download_open_meteo_local():
+def split_stations(stations, part, total_parts):
+    """Chia danh sách trạm thành các phần đều nhau theo chỉ số 1-based."""
+    if part is None:
+        return stations
+    n = len(stations)
+    base, rem = divmod(n, total_parts)
+    start = (part - 1) * base + min(part - 1, rem)
+    end = start + base + (1 if part <= rem else 0)
+    return stations[start:end]
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Tải dữ liệu Open-Meteo theo từng phần để chia cho nhiều người chạy song song."
+    )
+    parser.add_argument(
+        "--part",
+        type=int,
+        default=None,
+        help="Số thứ tự phần cần chạy (1..total-parts). Bỏ trống để chạy toàn bộ.",
+    )
+    parser.add_argument(
+        "--total-parts",
+        type=int,
+        default=4,
+        help="Tổng số phần chia (mặc định: 4).",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Chỉ in danh sách trạm được giao rồi thoát, không tải dữ liệu.",
+    )
+    args = parser.parse_args()
+    if args.total_parts < 1:
+        parser.error("--total-parts phải >= 1")
+    if args.part is not None and not (1 <= args.part <= args.total_parts):
+        parser.error(f"--part phải nằm trong khoảng 1..{args.total_parts}")
+    return args
+
+
+def download_open_meteo_local(part=None, total_parts=4, dry_run=False):
     with open(STATIONS_FILE, "r", encoding="utf-8") as f:
         stations = json.load(f)
 
     if TEST_LIMIT:
         stations = stations[:TEST_LIMIT]
+
+    total_stations = len(stations)
+    stations = split_stations(stations, part, total_parts)
+    part_label = f"phần {part}/{total_parts}" if part is not None else "toàn bộ"
+    station_ids = [st["station_id"] for st in stations]
+    print(f"[Open-Meteo] Đang chạy {part_label}: {len(stations)}/{total_stations} trạm | IDs: {station_ids}")
+
+    if dry_run:
+        for st in stations:
+            print(f"  - {st['station_id']}: {st['station_name']}")
+        return
 
     base_url = "https://archive-api.open-meteo.com/v1/archive"
     session = requests.Session()
@@ -61,8 +113,7 @@ def download_open_meteo_local():
     for idx, st in enumerate(stations, start=1):
         loc_id = st["station_id"]
 
-        for start_date, end_date in DATE_RANGES:
-            year = start_date[:4]
+        for year, start_date, end_date in DATE_RANGES:
             local_path = (
                 BASE_OUT_DIR
                 / f"station_id={loc_id}"
@@ -101,4 +152,9 @@ def download_open_meteo_local():
 
 
 if __name__ == "__main__":
-    download_open_meteo_local()
+    cli_args = parse_args()
+    download_open_meteo_local(
+        part=cli_args.part,
+        total_parts=cli_args.total_parts,
+        dry_run=cli_args.dry_run,
+    )
