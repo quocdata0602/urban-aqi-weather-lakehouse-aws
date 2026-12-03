@@ -226,6 +226,7 @@ __marimo__/
 # --- Chan lo thong tin bao mat (FCAJ Security) ---
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 credentials.json
