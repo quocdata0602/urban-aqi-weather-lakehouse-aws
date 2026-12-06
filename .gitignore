@@ -243,3 +243,7 @@ data_bronze/openaq/*
 !data_bronze/openaq/metadata/
 data_bronze/openaq/metadata/*
 !data_bronze/openaq/metadata/stations_vn.json
+
+**/.terraform/
+*.tfstate
+*.tfstate.backup
