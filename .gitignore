@@ -247,3 +247,5 @@ data_bronze/openaq/metadata/*
 **/.terraform/
 *.tfstate
 *.tfstate.backup
+00-infrastructure/build/
+response.json
