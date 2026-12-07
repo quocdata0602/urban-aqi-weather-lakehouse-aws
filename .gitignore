@@ -235,4 +235,17 @@ aws-credentials*
 # --- Chan du lieu nang tai o may ca nhan ---
 *.parquet
 *.csv
+*.csv.gz
 data_local/
+data_bronze/*
+!data_bronze/openaq/
+data_bronze/openaq/*
+!data_bronze/openaq/metadata/
+data_bronze/openaq/metadata/*
+!data_bronze/openaq/metadata/stations_vn.json
+
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+00-infrastructure/build/
+response.json
