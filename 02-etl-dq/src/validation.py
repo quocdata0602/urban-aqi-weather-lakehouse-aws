@@ -81,7 +81,7 @@ def validate_message(message):
                 errors.append(f"aqi_data.{field}: thieu hoac sai kieu.")
 
         number(aqi, "aqi", "aqi_data.aqi", minimum=0)
-        number(aqi, "pm25", "aqi_data.pm25", minimum=0)
+        number(aqi, "pm25", "aqi_data.pm25", minimum=0, required=False)
 
         # Cac chat nay la AQI thanh phan, khong phai nong do.
         # Cho phep thieu/null neu tram khong cung cap.
