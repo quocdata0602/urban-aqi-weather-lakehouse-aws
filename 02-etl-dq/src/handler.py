@@ -6,7 +6,7 @@ import os
 import awswrangler as wr
 import boto3
 import pandas as pd
-
+from dynamodb_writer import write_city_data
 from transform import transform_message
 from validation import validate_message
 
@@ -114,7 +114,7 @@ def process_record(record):
         compression="snappy",
         dataset=False,
     )
-
+    write_city_data(row)
     save_json(bucket, report_key, {
         "status": "PASS",
         "raw_key": raw_key,
