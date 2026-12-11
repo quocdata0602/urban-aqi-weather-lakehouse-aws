@@ -6,7 +6,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "02-etl-dq/history_local"
+OUTPUT = ROOT / "02-etl-dq/history_all_local"
 WEATHER = ROOT / "data_bronze/open_meteo/historical_weather"
 
 UNITS = {
@@ -23,9 +23,11 @@ def main():
     air = pd.read_parquet(OUTPUT / "openaq_clean.parquet")
     air["station_id"] = air["station_id"].astype(str)
     station_ids = set(air["station_id"])
-    air["join_time"] = pd.to_datetime(
-        air["timestamp"], utc=True, errors="raise"
+    observed = pd.to_datetime(
+        air["timestamp"], utc=True, errors="raise", format="mixed"
     )
+    air["join_time"] = observed.dt.floor("h")
+    air["weather_join_method"] = "station_and_containing_utc_hour"
 
     frames = []
     file_count = 0
@@ -87,8 +89,6 @@ def main():
     rejected = weather.loc[invalid].copy()
     valid = weather.loc[~invalid].copy()
     keys = ["station_id", "join_time"]
-
-    # Neu cac file nam chong gio nhau, chi bo ban trung giong nhau.
     conflicts = valid.groupby(keys)[list(UNITS)].nunique()
     if conflicts.gt(1).any(axis=1).any():
         raise ValueError(
@@ -116,6 +116,26 @@ def main():
     )
 
     joined["weather_matched"] = joined["_merge"].eq("both")
+    weather_observed = pd.to_datetime(
+        joined["weather_time"],
+        utc=True,
+        errors="coerce",
+        format="mixed",
+    )
+    air_observed = pd.to_datetime(
+        joined["timestamp"],
+        utc=True,
+        errors="raise",
+        format="mixed",
+    )
+    joined["weather_time_difference_minutes"] = (
+        (air_observed - weather_observed).dt.total_seconds() / 60
+    )
+
+    matched = joined["weather_matched"]
+    assert joined.loc[
+        matched, "weather_time_difference_minutes"
+    ].between(0, 60, inclusive="left").all()
     joined = joined.drop(columns=["_merge", "join_time"])
 
     assert len(joined) == len(air)

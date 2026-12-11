@@ -6,7 +6,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "02-etl-dq/history_local"
+OUTPUT = ROOT / "02-etl-dq/history_all_local"
 SOURCE = OUTPUT / "openaq_clean.parquet"
 
 # EPA AQI breakpoints, applied consistently to all historical dates.
@@ -76,11 +76,25 @@ def main():
     data["hour"] = data["observed"].dt.floor("h")
 
     keys = ["city", "station_id", "sensor_id", "parameter"]
-    if data.duplicated(keys + ["hour"]).any():
-        raise ValueError(
-            "Multiple observations in one sensor-hour. "
-            "Review before calculating daily means."
+    input_pm_rows = len(data)
+
+    values = pd.to_numeric(data["concentration"], errors="raise")
+    if (
+        values.isna().any()
+        or values.isin([float("inf"), float("-inf")]).any()
+        or values.lt(0).any()
+    ):
+        raise ValueError("Invalid concentration in clean input.")
+
+    data["concentration"] = values
+
+    data = (
+        data.groupby(keys + ["day", "hour"], as_index=False)
+        .agg(
+            concentration=("concentration", "mean"),
+            hourly_sample_count=("concentration", "size"),
         )
+    )
 
     rows = []
 
@@ -106,12 +120,19 @@ def main():
             "units": "µg/m³",
             "valid_hours": int(count),
             "required_hours": 24,
+            "source_sample_count": int(
+                group["hourly_sample_count"].sum()
+            ),
+            "min_samples_per_observed_hour": int(
+                group["hourly_sample_count"].min()
+            ),
+            "coverage_policy": "24_observed_hour_bins",
             "mean_available_hours": float(mean),
             "concentration_24h_truncated": None,
             "aqi_subindex": None,
             "status": "INSUFFICIENT_HOURS",
             "timezone": "Asia/Ho_Chi_Minh",
-            "method": "EPA_PM_breakpoints_2026_full24h",
+            "method": "EPA_PM_breakpoints_2026_hourly_mean_24bins",
             "source": "openaq",
         }
 
@@ -141,10 +162,11 @@ def main():
         .reset_index(name="rows")
     )
     summary = {
-        "input_pm_rows": len(data),
+        "input_pm_rows": input_pm_rows,
+        "hourly_pm_rows": len(data),
         "daily_sensor_pollutant_rows": len(daily),
         "counts": counts.to_dict(orient="records"),
-        "method": "EPA_PM_breakpoints_2026_full24h",
+        "method": "EPA_PM_breakpoints_2026_hourly_mean_24bins",
         "scope": "PM2.5 and PM10 subindices; not overall AQI",
     }
     (OUTPUT / "pm_aqi_quality_summary.json").write_text(

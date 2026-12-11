@@ -7,7 +7,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data_bronze/openaq/measurements"
 METADATA = ROOT / "data_bronze/openaq/metadata/stations_vn.json"
-OUTPUT = ROOT / "02-etl-dq/history_local"
+OUTPUT = ROOT / "02-etl-dq/history_all_local"
 
 CITY_NAMES = {
     "Hanoi": "hanoi",
@@ -17,7 +17,12 @@ CITY_NAMES = {
     "Can Tho": "cantho",
 }
 POLLUTANTS = {"pm25", "pm10", "o3", "no2", "so2", "co"}
-
+CITY_OVERRIDES = {
+    "7441": "hanoi",
+    "3276359": "hochiminh",
+    "6068138": "hochiminh",
+    "6123215": "hanoi",
+}
 REQUIRED = [
     "location_id", "sensors_id", "location",
     "datetime", "lat", "lon", "parameter", "units", "value",
@@ -56,6 +61,10 @@ def main():
         raise ValueError("Khong co file lich su.")
 
     data = pd.concat(frames, ignore_index=True)
+    input_rows = len(data)
+    in_scope = data["parameter"].str.strip().isin(POLLUTANTS)
+    excluded = data.loc[~in_scope].copy()
+    data = data.loc[in_scope].copy()
     reasons = pd.Series("", index=data.index, dtype="string")
 
     def reject(mask, reason):
@@ -66,14 +75,19 @@ def main():
         reject(data[column].eq(""), f"missing_{column}")
 
     data["city"] = data["location_id"].map(
-        lambda key: CITY_NAMES.get(
-            station_map.get(key, {}).get("city")
+        lambda key: CITY_OVERRIDES.get(key)
+        or CITY_NAMES.get(station_map.get(key, {}).get("city"))
+    )
+    data["city_mapping_source"] = data["location_id"].map(
+        lambda key: (
+            "etl_override_from_metadata_name_coordinates"
+            if key in CITY_OVERRIDES
+            else "bronze_metadata_city"
         )
     )
     reject(data["city"].isna(), "unknown_city_or_station")
     reject(~data["parameter"].isin(POLLUTANTS), "invalid_parameter")
 
-    # Chi nhan don vi da xac nhan trong du lieu hien tai.
     reject(data["units"].ne("µg/m³"), "unexpected_unit")
 
     for column in ("value", "lat", "lon"):
@@ -130,7 +144,8 @@ def main():
     })
 
     columns = [
-        "city", "station_id", "sensor_id", "station_name",
+        "city", "city_mapping_source",
+        "station_id", "sensor_id", "station_name",
         "timestamp", "date", "lat", "lon",
         "parameter", "units", "concentration",
         "source", "source_file", "source_row",
@@ -140,6 +155,10 @@ def main():
     )
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    excluded.to_parquet(
+        OUTPUT / "openaq_out_of_scope.parquet",
+        index=False,
+    )
     clean.to_parquet(OUTPUT / "openaq_clean.parquet", index=False)
 
     quarantine = pd.concat([invalid, conflicts], ignore_index=True)
@@ -151,7 +170,18 @@ def main():
 
     summary = {
         "input_files": len(files),
-        "input_rows": len(data),
+        "input_rows": input_rows,
+        "in_scope_rows": len(data),
+        "out_of_scope_rows": len(excluded),
+        "out_of_scope_parameters": {
+            str(key): int(value)
+            for key, value in excluded["parameter"].value_counts().items()
+        },
+        "stations_in_clean": int(clean["station_id"].nunique()),
+        "clean_rows_by_city": {
+            str(key): int(value)
+            for key, value in clean["city"].value_counts().items()
+        },
         "invalid_rows": len(invalid),
         "conflicting_rows": len(conflicts),
         "duplicate_rows_removed": duplicate_rows,
@@ -165,8 +195,12 @@ def main():
         ),
     }
 
-    assert len(data) == (
-        len(invalid) + len(conflicts) + duplicate_rows + len(clean)
+    assert input_rows == (
+        len(excluded)
+        + len(invalid)
+        + len(conflicts)
+        + duplicate_rows
+        + len(clean)
     )
 
     (OUTPUT / "quality_summary.json").write_text(
