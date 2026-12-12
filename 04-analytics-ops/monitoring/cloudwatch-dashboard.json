@@ -1,0 +1,210 @@
+﻿{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "markdown": "# Urban AQI & Weather Data Lakehouse — Operations Dashboard (`ap-southeast-2`)\n**Account:** `<AWS_ACCOUNT_ID>` | **S3 Bucket:** `urban-aqi-weather-lakehouse-<AWS_ACCOUNT_ID>` | **Live Web:** [d3jno4jzd8ctqc.cloudfront.net](https://d3jno4jzd8ctqc.cloudfront.net) | **REST API:** `urban-aqi-public-api` (`ug5xx56177`)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 2,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Lambda Invocations (All 4 Functions)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "stat": "Sum",
+        "period": 300,
+        "metrics": [
+          [ "AWS/Lambda", "Invocations", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "TV1 Ingestion" } ],
+          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "TV2 ETL Worker" } ],
+          [ ".", ".", ".", "urban-aqi-gold", { "label": "TV2 Gold Daily" } ],
+          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "TV3 Query API" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 2,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Lambda Errors (All 4 Functions)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "stat": "Sum",
+        "period": 300,
+        "yAxis": { "left": { "min": 0 } },
+        "metrics": [
+          [ "AWS/Lambda", "Errors", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "TV1 Ingestion Errors" } ],
+          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "TV2 Worker Errors" } ],
+          [ ".", ".", ".", "urban-aqi-gold", { "label": "TV2 Gold Errors" } ],
+          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "TV3 Query Errors" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 2,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Lambda Duration (ms — Avg)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "stat": "Average",
+        "period": 300,
+        "metrics": [
+          [ "AWS/Lambda", "Duration", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "TV1 Ingestion" } ],
+          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "TV2 Worker" } ],
+          [ ".", ".", ".", "urban-aqi-gold", { "label": "TV2 Gold" } ],
+          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "TV3 Query (<50ms target)" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 8,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "SQS Main Queue (urban-aqi-ingestion-queue)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "metrics": [
+          [ "AWS/SQS", "NumberOfMessagesSent", "QueueName", "urban-aqi-ingestion-queue", { "stat": "Sum", "label": "Messages Sent" } ],
+          [ ".", "NumberOfMessagesReceived", ".", ".", { "stat": "Sum", "label": "Messages Received" } ],
+          [ ".", "ApproximateNumberOfMessagesVisible", ".", ".", { "stat": "Maximum", "label": "Backlog (Visible)" } ]
+        ]
+      }
+    },
+    {
+      "type": "alarm",
+      "x": 8,
+      "y": 8,
+      "width": 8,
+      "height": 3,
+      "properties": {
+        "title": "SQS DLQ Alarm Status",
+        "alarms": [
+          "arn:aws:cloudwatch:ap-southeast-2:<AWS_ACCOUNT_ID>:alarm:urban-aqi-ingestion-dlq-alarm"
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 11,
+      "width": 8,
+      "height": 3,
+      "properties": {
+        "title": "SQS DLQ Visible Messages (urban-aqi-ingestion-dlq)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "stat": "Maximum",
+        "period": 300,
+        "yAxis": { "left": { "min": 0 } },
+        "metrics": [
+          [ "AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "urban-aqi-ingestion-dlq", { "label": "DLQ Messages", "color": "#d62728" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 8,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Data Quality Gate — SNS Alerts (urban-aqi-data-quality-alerts)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "stat": "Sum",
+        "period": 300,
+        "yAxis": { "left": { "min": 0 } },
+        "metrics": [
+          [ "AWS/SNS", "NumberOfMessagesPublished", "TopicName", "urban-aqi-data-quality-alerts", { "label": "DQ Alerts Published" } ],
+          [ ".", "NumberOfNotificationsDelivered", ".", ".", { "label": "Emails Delivered" } ],
+          [ ".", "NumberOfNotificationsFailed", ".", ".", { "label": "Delivery Failed", "color": "#d62728" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 14,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "API Gateway Requests & Errors (urban-aqi-public-api)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "stat": "Sum",
+        "period": 300,
+        "yAxis": { "left": { "min": 0 } },
+        "metrics": [
+          [ "AWS/ApiGateway", "Count", "ApiName", "urban-aqi-public-api", { "label": "Total Requests" } ],
+          [ ".", "4XXError", ".", ".", { "label": "4XX Errors", "color": "#ff7f0e" } ],
+          [ ".", "5XXError", ".", ".", { "label": "5XX Errors", "color": "#d62728" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 14,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "API Gateway Latency (ms — urban-aqi-public-api)",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "metrics": [
+          [ "AWS/ApiGateway", "Latency", "ApiName", "urban-aqi-public-api", { "stat": "Average", "label": "Total Latency (Avg)" } ],
+          [ ".", "Latency", ".", ".", { "stat": "p95", "label": "Total Latency (p95)" } ],
+          [ ".", "IntegrationLatency", ".", ".", { "stat": "Average", "label": "Integration Latency (Avg)" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 14,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "DynamoDB (aqi_city — On-demand) Capacity & Latency",
+        "region": "ap-southeast-2",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "metrics": [
+          [ "AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", "aqi_city", { "stat": "Sum", "label": "Read Units" } ],
+          [ ".", "ConsumedWriteCapacityUnits", ".", ".", { "stat": "Sum", "label": "Write Units" } ],
+          [ ".", "SuccessfulRequestLatency", ".", ".", "Operation", "GetItem", { "stat": "Average", "yAxis": "right", "label": "GetItem Latency (ms)" } ],
+          [ ".", "SuccessfulRequestLatency", ".", ".", "Operation", "Query", { "stat": "Average", "yAxis": "right", "label": "Query Latency (ms)" } ]
+        ]
+      }
+    }
+  ]
+}
