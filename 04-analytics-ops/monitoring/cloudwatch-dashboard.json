@@ -7,7 +7,7 @@
       "width": 24,
       "height": 2,
       "properties": {
-        "markdown": "# Urban AQI & Weather Data Lakehouse — Operations Dashboard (`ap-southeast-2`)\n**Account:** `<AWS_ACCOUNT_ID>` | **S3 Bucket:** `urban-aqi-weather-lakehouse-<AWS_ACCOUNT_ID>` | **Live Web:** [d3jno4jzd8ctqc.cloudfront.net](https://d3jno4jzd8ctqc.cloudfront.net) | **REST API:** `urban-aqi-public-api` (`ug5xx56177`)"
+        "markdown": "# Urban AQI & Weather Data Lakehouse — Operations Dashboard (`ap-southeast-2`)\n**S3 Lakehouse:** `urban-aqi-weather-lakehouse-<AWS_ACCOUNT_ID>` | **Public Web:** [d3jno4jzd8ctqc.cloudfront.net](https://d3jno4jzd8ctqc.cloudfront.net) | **REST API:** `urban-aqi-public-api`"
       }
     },
     {
@@ -17,17 +17,17 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "Lambda Invocations (All 4 Functions)",
+        "title": "Lambda Invocations (4 Functions)",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
         "stat": "Sum",
         "period": 300,
         "metrics": [
-          [ "AWS/Lambda", "Invocations", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "TV1 Ingestion" } ],
-          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "TV2 ETL Worker" } ],
-          [ ".", ".", ".", "urban-aqi-gold", { "label": "TV2 Gold Daily" } ],
-          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "TV3 Query API" } ]
+          [ "AWS/Lambda", "Invocations", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "Ingestion" } ],
+          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "ETL Worker" } ],
+          [ ".", ".", ".", "urban-aqi-gold", { "label": "Gold Daily" } ],
+          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "Query API" } ]
         ]
       }
     },
@@ -38,7 +38,7 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "Lambda Errors (All 4 Functions)",
+        "title": "Lambda Errors (4 Functions)",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
@@ -46,10 +46,10 @@
         "period": 300,
         "yAxis": { "left": { "min": 0 } },
         "metrics": [
-          [ "AWS/Lambda", "Errors", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "TV1 Ingestion Errors" } ],
-          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "TV2 Worker Errors" } ],
-          [ ".", ".", ".", "urban-aqi-gold", { "label": "TV2 Gold Errors" } ],
-          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "TV3 Query Errors" } ]
+          [ "AWS/Lambda", "Errors", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "Ingestion" } ],
+          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "ETL Worker" } ],
+          [ ".", ".", ".", "urban-aqi-gold", { "label": "Gold Daily" } ],
+          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "Query API" } ]
         ]
       }
     },
@@ -60,17 +60,17 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "Lambda Duration (ms — Avg)",
+        "title": "Lambda Execution Time (Avg ms)",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
         "stat": "Average",
         "period": 300,
         "metrics": [
-          [ "AWS/Lambda", "Duration", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "TV1 Ingestion" } ],
-          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "TV2 Worker" } ],
-          [ ".", ".", ".", "urban-aqi-gold", { "label": "TV2 Gold" } ],
-          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "TV3 Query (<50ms target)" } ]
+          [ "AWS/Lambda", "Duration", "FunctionName", "urban-aqi-ingestion-lambda", { "label": "Ingestion" } ],
+          [ ".", ".", ".", "urban-aqi-etl-worker", { "label": "ETL Worker" } ],
+          [ ".", ".", ".", "urban-aqi-gold", { "label": "Gold Daily" } ],
+          [ ".", ".", ".", "urban-aqi-query-lambda", { "label": "Query API" } ]
         ]
       }
     },
@@ -81,7 +81,7 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "SQS Main Queue (urban-aqi-ingestion-queue)",
+        "title": "SQS Ingestion Queue Traffic",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
@@ -98,30 +98,11 @@
       "x": 8,
       "y": 8,
       "width": 8,
-      "height": 3,
+      "height": 6,
       "properties": {
-        "title": "SQS DLQ Alarm Status",
+        "title": "Dead-Letter Queue (DLQ) Alarm Status",
         "alarms": [
           "arn:aws:cloudwatch:ap-southeast-2:<AWS_ACCOUNT_ID>:alarm:urban-aqi-ingestion-dlq-alarm"
-        ]
-      }
-    },
-    {
-      "type": "metric",
-      "x": 8,
-      "y": 11,
-      "width": 8,
-      "height": 3,
-      "properties": {
-        "title": "SQS DLQ Visible Messages (urban-aqi-ingestion-dlq)",
-        "region": "ap-southeast-2",
-        "view": "timeSeries",
-        "stacked": false,
-        "stat": "Maximum",
-        "period": 300,
-        "yAxis": { "left": { "min": 0 } },
-        "metrics": [
-          [ "AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "urban-aqi-ingestion-dlq", { "label": "DLQ Messages", "color": "#d62728" } ]
         ]
       }
     },
@@ -132,7 +113,7 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "Data Quality Gate — SNS Alerts (urban-aqi-data-quality-alerts)",
+        "title": "Data Quality Email Alerts (SNS)",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
@@ -140,7 +121,7 @@
         "period": 300,
         "yAxis": { "left": { "min": 0 } },
         "metrics": [
-          [ "AWS/SNS", "NumberOfMessagesPublished", "TopicName", "urban-aqi-data-quality-alerts", { "label": "DQ Alerts Published" } ],
+          [ "AWS/SNS", "NumberOfMessagesPublished", "TopicName", "urban-aqi-data-quality-alerts", { "label": "Alerts Published" } ],
           [ ".", "NumberOfNotificationsDelivered", ".", ".", { "label": "Emails Delivered" } ],
           [ ".", "NumberOfNotificationsFailed", ".", ".", { "label": "Delivery Failed", "color": "#d62728" } ]
         ]
@@ -153,7 +134,7 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "API Gateway Requests & Errors (urban-aqi-public-api)",
+        "title": "Public API Requests & Errors",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
@@ -174,15 +155,15 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "API Gateway Latency (ms — urban-aqi-public-api)",
+        "title": "Public API Response Time (ms)",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
         "period": 300,
         "metrics": [
-          [ "AWS/ApiGateway", "Latency", "ApiName", "urban-aqi-public-api", { "stat": "Average", "label": "Total Latency (Avg)" } ],
-          [ ".", "Latency", ".", ".", { "stat": "p95", "label": "Total Latency (p95)" } ],
-          [ ".", "IntegrationLatency", ".", ".", { "stat": "Average", "label": "Integration Latency (Avg)" } ]
+          [ "AWS/ApiGateway", "Latency", "ApiName", "urban-aqi-public-api", { "stat": "Average", "label": "Avg Latency" } ],
+          [ ".", "Latency", ".", ".", { "stat": "p95", "label": "p95 Latency" } ],
+          [ ".", "IntegrationLatency", ".", ".", { "stat": "Average", "label": "Integration Latency" } ]
         ]
       }
     },
@@ -193,7 +174,7 @@
       "width": 8,
       "height": 6,
       "properties": {
-        "title": "DynamoDB (aqi_city — On-demand) Capacity & Latency",
+        "title": "DynamoDB Capacity & Latency (aqi_city)",
         "region": "ap-southeast-2",
         "view": "timeSeries",
         "stacked": false,
