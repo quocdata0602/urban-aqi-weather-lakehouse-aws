@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chất lượng không khí đô thị &amp; Thời tiết (US EPA AQI)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="container header-inner">
+        <div>
+          <h1>Chất lượng Không khí Đô thị Việt Nam</h1>
+          <p class="subtitle">
+            Theo dõi chỉ số AQI chuẩn US EPA &amp; khí tượng thời gian gần thực — Serverless AWS Lakehouse
+          </p>
+        </div>
+        <div class="header-actions">
+          <span id="latencyBadge" class="status-pill">Đang kết nối...</span>
+          <button id="refreshBtn" class="btn-refresh" type="button">Làm mới</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="configWarning" class="alert alert-warning hidden" role="alert">
+        <strong>Chưa cấu hình API URL:</strong> Vui lòng mở file <code>web/config.js</code> và thay
+        <code>API_BASE_URL</code> bằng Invoke URL thật của Amazon API Gateway (stage <code>prod</code>).
+      </div>
+
+      <div id="errorBanner" class="alert alert-error hidden" role="alert"></div>
+
+      <section class="city-selector-bar" aria-label="Chọn thành phố">
+        <button class="city-btn active" data-city="hanoi" type="button">Hà Nội</button>
+        <button class="city-btn" data-city="hochiminh" type="button">TP. Hồ Chí Minh</button>
+        <button class="city-btn" data-city="danang" type="button">Đà Nẵng</button>
+        <button class="city-btn" data-city="haiphong" type="button">Hải Phòng</button>
+        <button class="city-btn" data-city="cantho" type="button">Cần Thơ</button>
+      </section>
+
+      <section class="dashboard-grid">
+        <!-- Hero AQI KPI Card -->
+        <article class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="eyebrow">Chỉ số AQI hiện tại (US EPA)</span>
+              <h2 id="cityTitle">Hà Nội</h2>
+              <p id="stationInfo" class="muted">Trạm quan trắc: --</p>
+            </div>
+            <div id="aqiBox" class="aqi-score-box">
+              <span id="aqiValue" class="aqi-number">--</span>
+              <span id="aqiLevelBadge" class="aqi-level-text">Đang tải</span>
+            </div>
+          </div>
+
+          <div id="adviceBox" class="advice-box">
+            <strong>Khuyến nghị sức khỏe:</strong>
+            <span id="adviceText">Đang tải dữ liệu chất lượng không khí...</span>
+          </div>
+
+          <div class="hero-meta">
+            <span>Cập nhật quan trắc: <strong id="observedAt">--</strong></span>
+            <span>Đồng bộ hệ thống: <strong id="updatedAt">--</strong></span>
+          </div>
+        </article>
+
+        <!-- 6 Pollutant Sub-indices Card -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Chỉ số thành phần (AQICN AQI)</h3>
+            <span class="muted small">Hiển thị -- nếu trạm không có cảm biến</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-tile">
+              <span class="metric-label">PM2.5</span>
+              <strong id="valPm25" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">PM10</span>
+              <strong id="valPm10" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">O3 (Ozone)</span>
+              <strong id="valO3" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">NO2</span>
+              <strong id="valNo2" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">SO2</span>
+              <strong id="valSo2" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">CO</span>
+              <strong id="valCo" class="metric-value">--</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 Weather Metrics Card -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Thời tiết hiện tại (Open-Meteo)</h3>
+            <span class="muted small">Ảnh hưởng khuếch tán bụi mịn</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Nhiệt độ</span>
+              <strong id="valTemp" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Độ ẩm</span>
+              <strong id="valHumidity" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Tốc độ gió</span>
+              <strong id="valWindSpeed" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Hướng gió</span>
+              <strong id="valWindDir" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Lượng mưa</span>
+              <strong id="valPrecip" class="metric-value">--</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Áp suất bề mặt</span>
+              <strong id="valPressure" class="metric-value">--</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 24h Trend Chart -->
+      <section class="card chart-section">
+        <div class="card-header">
+          <div>
+            <h3>Diễn biến AQI 24 giờ gần nhất</h3>
+            <p class="muted small">Màu điểm dữ liệu phản ánh mức cảnh báo US EPA tại từng giờ (UTC+7)</p>
+          </div>
+          <span id="historyCount" class="muted small">-- mốc dữ liệu</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="aqiHistoryChart"></canvas>
+          <div id="chartEmptyState" class="chart-empty hidden">
+            Chưa có dữ liệu lịch sử 24 giờ cho thành phố này.
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-city Quick Comparison Table -->
+      <section class="card table-section">
+        <div class="card-header">
+          <div>
+            <h3>So sánh nhanh 5 đô thị lớn</h3>
+            <p class="muted small">Nhấn vào một dòng để xem chi tiết biểu đồ 24 giờ của thành phố đó</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Thành phố</th>
+                <th>AQI</th>
+                <th>Mức chất lượng (US EPA)</th>
+                <th>PM2.5 AQI</th>
+                <th>Nhiệt độ</th>
+                <th>Độ ẩm</th>
+                <th>Gió</th>
+                <th>Giờ quan trắc</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonBody">
+              <tr>
+                <td colspan="8" class="muted text-center">Đang tải bảng so sánh...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- US EPA Legend -->
+      <section class="card legend-section">
+        <h3>Thang phân loại chất lượng không khí chuẩn US EPA</h3>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="swatch" style="background: #00e400"></span>
+            <div><strong>0 – 50: Tốt</strong><br /><span>Không khí sạch</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background: #ffff00"></span>
+            <div><strong>51 – 100: Trung bình</strong><br /><span>Chấp nhận được</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background: #ff7e00"></span>
+            <div><strong>101 – 150: Kém</strong><br /><span>Ảnh hưởng nhóm nhạy cảm</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background: #ff0000"></span>
+            <div><strong>151 – 200: Xấu</strong><br /><span>Có hại cho sức khỏe</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background: #8f3f97"></span>
+            <div><strong>201 – 300: Rất xấu</strong><br /><span>Cảnh báo nghiêm trọng</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background: #7e0023"></span>
+            <div><strong>301+: Nguy hại</strong><br /><span>Tình trạng khẩn cấp</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        Serverless Urban AQI &amp; Weather Data Lakehouse trên AWS (DynamoDB + Query Lambda + API Gateway + S3/CloudFront OAC)
+      </div>
+    </footer>
+  </body>
+</html>
